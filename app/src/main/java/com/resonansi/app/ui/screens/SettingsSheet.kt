@@ -2392,18 +2392,6 @@ fun SettingsScreen(
                 withLink(LinkAnnotation.Url("https://github.com/Mahyac7/Resonansi", linkStyles)) {
                     append("GitHub")
                 }
-                append("  ")
-                withLink(LinkAnnotation.Url("https://github.com/kushagrasinghx", linkStyles)) {
-                    append("Developer")
-                }
-                append("  ")
-                withLink(LinkAnnotation.Url("https://discord.gg/pDdKfrdHY6", linkStyles)) {
-                    append("Discord")
-                }
-                append("  ")
-                withLink(LinkAnnotation.Url("https://resonansi.kushagrasingh.in/", linkStyles)) {
-                    append("Website")
-                }
                 append("\n~YouTube Music & Listen Together Backend")
             },
             style = MaterialTheme.typography.labelSmall,
