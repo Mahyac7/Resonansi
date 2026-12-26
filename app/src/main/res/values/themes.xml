@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose owns all theming; this just gives an edge-to-edge, action-bar-free window. -->
+    <style name="Theme.Resonansi" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <!--
+      Android Auto's colours for Resonansi (manifest: com.google.android.gms.car.application.theme):
+      the car's highlights take Resonansi's red. Only accents: Now Playing keeps the colours
+      Android Auto takes from each song's album artwork.
+    -->
+    <style name="Theme.Resonansi.Car" parent="">
+        <item name="colorPrimary">@color/resonansi_red</item>
+        <item name="colorPrimaryDark">@color/resonansi_red</item>
+        <item name="colorAccent">@color/resonansi_red_light</item>
+        <item name="android:colorPrimary">@color/resonansi_red</item>
+        <item name="android:colorPrimaryDark">@color/resonansi_red</item>
+        <item name="android:colorAccent">@color/resonansi_red_light</item>
+    </style>
+</resources>

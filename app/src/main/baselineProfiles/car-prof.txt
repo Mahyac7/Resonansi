@@ -1,0 +1,22 @@
+# Android Auto's start-up path. Profiles recorded from the phone UI (#2053) can't reach it:
+# only a trusted controller such as Android Auto may bind the library session, so the generator
+# can't record it. Without these rules the car path is only precompiled while a blanket
+# wildcard profile is in place.
+HSPLcom/music/resonansi/playback/PlaybackService$MediaLibraryCallback;->**(**)**
+HSPLcom/music/resonansi/playback/PlaybackService$MediaLibraryCallback$*;->**(**)**
+HSPLcom/music/resonansi/playback/CarArtwork;->**(**)**
+HSPLcom/music/resonansi/playback/CarArtworkProvider;->**(**)**
+HSPLcom/music/resonansi/playback/ShortLivedCache;->**(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*forCar*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*withInlineCovers*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*createFolderItem*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*createGridPlaylistItem*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*createInfoItem*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*loadFailedItem*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*autoBrowseItems*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*browsePage*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*fetchBrowsePage*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*browseItemToGridItem*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*buildContentStyleBundle*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*playableStyleFor*(**)**
+HSPLcom/music/resonansi/playback/PlaybackService;->*paginate*(**)**
