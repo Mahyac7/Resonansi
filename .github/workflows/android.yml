@@ -1,5 +1,21 @@
 name: Android Release APK
 
+# Builds the signed prod release APKs (phone, Wear OS, TV).
+#
+# Requires these repository secrets (Settings -> Secrets and variables ->
+# Actions). Without KEYSTORE_BASE64 the release build still runs but comes out
+# UNSIGNED, which cannot be installed as an update over a signed build — use
+# the "Build Debug APK" workflow for a zero-setup installable APK instead.
+#
+#   KEYSTORE_BASE64        base64 of your release .jks  (base64 -w0 resonansi-release.jks)
+#   KEYSTORE_PASSWORD      keystore (store) password
+#   KEY_ALIAS              key alias (e.g. resonansi)
+#   KEY_PASSWORD           key password
+#   LASTFM_API_KEY         optional, Last.fm scrobbling
+#   LASTFM_SECRET          optional, Last.fm scrobbling
+#   LISTEN_TOGETHER_SERVER optional, your backend URL
+#   ADDON_AUTH_SERVER      optional, addon auth service URL
+
 on:
   push:
     branches: [main]
@@ -18,49 +34,67 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
-        cache: gradle
 
-    - name: Setup Secrets (Keystore & local.properties)
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v4
+
+    - name: Write local.properties
       run: |
-        echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
-        echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
-        echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
-        echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
-
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > resonansi-release.jks
         {
-          echo "storeFile=resonansi-release.jks"
-          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}"
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}"
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
-        } > keystore.properties
+          echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}"
+          echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}"
+          echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}"
+          echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}"
+        } > local.properties
+
+    # Only write keystore.properties when a keystore secret is actually present.
+    # Without it the build falls back to producing an unsigned APK rather than
+    # failing at validateSigningRelease.
+    - name: Set up keystore
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      run: |
+        if [ -n "$KEYSTORE_BASE64" ]; then
+          echo "$KEYSTORE_BASE64" | base64 -d > resonansi-release.jks
+          {
+            echo "storeFile=resonansi-release.jks"
+            echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}"
+            echo "keyAlias=${{ secrets.KEY_ALIAS }}"
+            echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
+          } > keystore.properties
+          echo "Keystore configured — release build will be signed."
+        else
+          echo "::warning::No KEYSTORE_BASE64 secret set. The release APK will be UNSIGNED."
+        fi
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Build Signed Prod Release APK
-      run: ./gradlew assembleProdRelease
+    - name: Build Prod Release APK
+      run: ./gradlew assembleProdRelease --stacktrace
 
-    - name: Upload APK Artifact
+    - name: Upload phone APK
       uses: actions/upload-artifact@v4
       with:
-        name: resonansi-prod-release-signed
+        name: resonansi-phone-prod-release
         path: app/build/outputs/apk/prod/release/*.apk
+        if-no-files-found: error
 
     # Built by the same assembleProdRelease, with the same key. The watch app
     # only pairs with a phone app signed by the same key, so a prod watch APK
     # for these phone builds can only come from here, never a local build.
-    - name: Upload Wear OS APK Artifact
+    - name: Upload Wear OS APK
       uses: actions/upload-artifact@v4
       with:
-        name: resonansi-wear-prod-release-signed
+        name: resonansi-wear-prod-release
         path: wearos/build/outputs/apk/prod/release/*.apk
+        if-no-files-found: warn
 
     # The same assembleProdRelease builds the TV app too, with the same key, so
     # release TV APKs come from this run instead of a local machine.
-    - name: Upload Android TV APK Artifact
+    - name: Upload Android TV APK
       uses: actions/upload-artifact@v4
       with:
-        name: resonansi-tv-prod-release-signed
+        name: resonansi-tv-prod-release
         path: tv/build/outputs/apk/prod/release/*.apk
-        if-no-files-found: error
+        if-no-files-found: warn
