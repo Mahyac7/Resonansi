@@ -3,8 +3,6 @@
 <br/>
 <br/>
 
-<img src="Logo.png" alt="Resonansi app icon" width="200" />
-
 # Resonansi
 
 ### Aesthetic YouTube Music Client
@@ -14,7 +12,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Mahyac7/Resonansi?style=for-the-badge&labelColor=0d1117)](https://github.com/Mahyac7/Resonansi/releases)
 [![License](https://img.shields.io/github/license/Mahyac7/Resonansi?style=for-the-badge&labelColor=0d1117)](https://github.com/Mahyac7/Resonansi/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/Mahyac7/Resonansi/total?style=for-the-badge&labelColor=0d1117)](https://github.com/Mahyac7/Resonansi/releases)
-[![Listening now](https://api.resonansi.kushagrasingh.in/api/stats/live/badge.svg)](https://api.resonansi.kushagrasingh.in/api/stats/live)
+[![Listening now]
 
 <br/>
 
