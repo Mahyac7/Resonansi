@@ -31,7 +31,7 @@
 > Resonansi is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
 
 > [!NOTE]
-> Resonansi is an open-source fork of [BitChord](https://github.com/TeamBitChord/BitChord) by the BitChord Project, released under the same GPLv3 license. All original authorship and copyright notices are retained in the source. Features that depend on a backend server (Listen Together, in-app update checks, live stats) point at infrastructure Resonansi does not own and require your own deployment of the `backend/` module to work.
+> Resonansi is an open-source released under the same GPLv3 license. All original authorship and copyright notices are retained in the source. Features that depend on a backend server (Listen Together, in-app update checks, live stats) point at infrastructure Resonansi does not own and require your own deployment of the `backend/` module to work.
 
 ---
 
@@ -127,15 +127,6 @@ We welcome contributions to Resonansi! Please review our [Contributing Guide](CO
 <h1><a id="support"></a>Support</h1>
 
 Resonansi is free and always will be — if it's earned a spot in your rotation, you can chip in here:
-
-<a href="https://ko-fi.com/kushagrasinghx" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/kofi-singular-alt/cozy.svg" alt="Support me on Ko-fi" height="55"/></a>
-<a href="https://paypal.me/kuxhagrasingh" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/paypal-plural/cozy.svg" alt="Support us on PayPal" height="55"/></a>
-
-<br/>
-<img src="upi_support.jpg" alt="UPI Support" width="250" />
-
-</div>
-
 ---
 
 <div align="center">
@@ -159,6 +150,6 @@ Resonansi is an independent, community-driven third-party audio player and clien
 
 This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. See the [LICENSE](LICENSE) file for details.
 
-Resonansi is a fork of **[BitChord](https://github.com/TeamBitChord/BitChord)** (© the BitChord Project), used under the terms of the GPLv3. As required by that license, the Corresponding Source is published here under the same license, and the original copyright and authorship notices are preserved.
+Resonansi used under the terms of the GPLv3. As required by that license, the Corresponding Source is published here under the same license, and the original copyright and authorship notices are preserved.
 
 </div>
