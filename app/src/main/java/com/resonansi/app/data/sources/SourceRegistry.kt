@@ -194,9 +194,12 @@ object SourceRegistry {
             .map { SourceConfig(kind = it) }
 
         // The retired built-in module is removed, while a custom module entered
-        // by the user is preserved.
+        // by the user is preserved. JioSaavn is removed too: this build no
+        // longer offers it as a source, so any entry left over from an earlier
+        // install is dropped rather than shown.
         return seeded
             .filterNot { it.kind == SourceKind.MODULE }
+            .filterNot { it.kind == SourceKind.JIOSAAVN }
             .map { config ->
                 when {
                     config.kind == SourceKind.YOUTUBE && !config.enabled -> config.copy(enabled = true)
@@ -664,7 +667,7 @@ object SourceRegistry {
             .build()
             .toString()
 
-    private val BUILT_IN_KINDS = listOf(SourceKind.JIOSAAVN, SourceKind.YOUTUBE)
+    private val BUILT_IN_KINDS = listOf(SourceKind.YOUTUBE)
 
     private const val KEY_SOURCES = "sources"
     /** One-shot migration: existing users must explicitly opt in again. */
